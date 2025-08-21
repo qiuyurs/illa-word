@@ -1,7 +1,6 @@
 # 词汇数据自动处理流水线配置
 # 基于Issue创建的触发规则
-main:
-  issue.open:
+.issue-open: &issue-open
     - stages:
         - name: 获取issue内容
           env:
@@ -65,3 +64,11 @@ docker:
 # 密钥配置导入
 imports:
   - https://cnb.cool/qiuyurs/env/-/blob/main/illa-word.yml
+
+$:
+  issue.open:
+    - stages:
+        - *issue-open、
+  issue.reopen:
+    - stages:
+        - *issue-open
