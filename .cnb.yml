@@ -43,8 +43,10 @@ $:
             branchName: "main"
         - name: 关闭Issue
           type: git:issue-update
+          env:
+            ISSUE_ID: $CNB_ISSUE_IID
           options:
-            fromText: $CNB_ISSUE_IID
+            fromText: "$ISSUE_ID"
             state: close
             title: "已完成: 词汇数据自动更新"
             body: |-
