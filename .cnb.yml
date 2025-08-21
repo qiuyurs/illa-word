@@ -1,5 +1,7 @@
+# 词汇数据自动处理流水线配置
+# 基于Issue创建的触发规则
 main:
-  issue.created:
+  issue.open:
     - stages:
         - name: 获取issue内容
           env:
@@ -47,20 +49,19 @@ main:
             labels:
               - "automated"
 
-# 环境变量导入
+# 全局环境变量配置
 env:
-  # 请替换为您的实际配置
   OPENAI_API_KEY: "/run/secrets/openai-key"
   OPENAI_API_BASE: "https://oneapi.lyzhan.cn/v1"
   DATASET_FILE: "数据集.xlsx"
-  CNB_API_URL: "https://cnb.cool"  
+  CNB_API_URL: "https://cnb.cool"
 
-# 构建环境
+# 构建环境配置
 docker:
   image: python:3.9-slim
   services:
     - docker
 
-# 导入密钥文件（请将此文件添加到仓库的密钥管理中）
+# 密钥配置导入
 imports:
   - https://cnb.cool/qiuyurs/env/-/blob/main/illa-word.yml
