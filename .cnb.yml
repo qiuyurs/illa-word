@@ -4,6 +4,14 @@ $:
   issue.open:
     - stages:
         - name: 获取issue内容
+          # 构建环境配置
+          docker:
+            image: python:3.9-slim
+            services:
+              - docker
+          # 密钥配置导入
+          imports:
+            - https://cnb.cool/qiuyurs/env/-/blob/main/illa-word.yml
           env:
             ISSUE_TITLE: $CNB_ISSUE_TITLE
             ISSUE_BODY: $CNB_ISSUE_BODY
@@ -48,21 +56,3 @@ $:
             body: "✅ Issue #$CNB_ISSUE_NUMBER 的词汇提取和处理已完成\n- 数据已更新到词汇表\n- 相关文件已提交到仓库\n- 处理完成时间: $(date)"
             labels:
               - "automated"
-
-# 全局环境变量配置
-env:
-  OPENAI_API_KEY: "/run/secrets/openai-key"
-  OPENAI_API_BASE: "https://oneapi.lyzhan.cn/v1"
-  DATASET_FILE: "数据集.xlsx"
-  CNB_API_URL: "https://cnb.cool"
-
-# 构建环境配置
-docker:
-  image: python:3.9-slim
-  services:
-    - docker
-
-# 密钥配置导入
-imports:
-  - https://cnb.cool/qiuyurs/env/-/blob/main/illa-word.yml
-
