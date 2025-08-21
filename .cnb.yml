@@ -2,13 +2,11 @@
 # 基于Issue创建的触发规则
 $:
   issue.open:
+    - docker:
+      image: python:3.10
     - stages:
         - name: 获取issue内容
-          # 构建环境配置
-          docker:
-            image: continuumio/miniconda3:latest
-            services:
-              - docker
+          
           # 密钥配置导入
           imports:
             - https://cnb.cool/qiuyurs/env/-/blob/main/illa-word.yml
