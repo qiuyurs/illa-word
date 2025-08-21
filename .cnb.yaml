@@ -1,0 +1,66 @@
+main:
+  issue.created:
+    - stages:
+        - name: 获取issue内容
+          env:
+            ISSUE_TITLE: $CNB_ISSUE_TITLE
+            ISSUE_BODY: $CNB_ISSUE_BODY
+            ISSUE_AUTHOR: $CNB_ISSUE_AUTHOR
+          script: |
+            echo "处理Issue: $ISSUE_TITLE"
+            echo "$ISSUE_BODY" > text.txt
+            echo "Issue内容已写入text.txt"
+        
+        - name: 更新数据集
+          script: python append_to_excel.py
+        
+        - name: 处理数据集
+          script: python process_dataset.py
+        
+        - name: 提取词汇
+          script: python extract_words.py
+        
+        - name: 清空text.txt
+          script: echo "" > text.txt
+        
+        - name: 提交更新
+          image: tencentcom/git-commit:latest
+          settings:
+            userName: "CNB Bot"
+            userEmail: "bot@cnb.cool"
+            loginUserName: $CNB_TOKEN_USER_NAME
+            loginPassword: $CNB_TOKEN
+            addPatterns:
+              - "*.json"
+              - "*.xlsx"
+              - "*.py"
+              - "text.txt"
+            commitMessage: "chore: 自动更新词汇数据 - 基于Issue #$CNB_ISSUE_NUMBER"
+            branchName: "auto-update/issue-$CNB_ISSUE_NUMBER"
+        
+        - name: 关闭Issue
+          type: git:issue-update
+          settings:
+            action: close
+            title: "已完成: 词汇数据自动更新"
+            body: "✅ Issue #$CNB_ISSUE_NUMBER 的词汇提取和处理已完成\n- 数据已更新到词汇表\n- 相关文件已提交到仓库\n- 处理完成时间: $(date)"
+            labels:
+              - "automated"
+
+# 环境变量导入
+env:
+  # 请替换为您的实际配置
+  OPENAI_API_KEY: "/run/secrets/openai-key"
+  OPENAI_API_BASE: "https://oneapi.lyzhan.cn/v1"
+  DATASET_FILE: "数据集.xlsx"
+  CNB_API_URL: "https://cnb.cool"  
+
+# 构建环境
+docker:
+  image: python:3.9-slim
+  services:
+    - docker
+
+# 导入密钥文件（请将此文件添加到仓库的密钥管理中）
+imports:
+  - https://cnb.cool/qiuyurs/env/-/blob/main/illa-word.yml
