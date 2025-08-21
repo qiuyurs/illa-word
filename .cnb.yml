@@ -1,14 +1,10 @@
-# 词汇数据自动处理流水线配置
-# 基于Issue创建的触发规则
 $:
   issue.open:
     - name: 初始化环境
       docker:
-      image: python:3.10
-    # 密钥配置导入
+        image: python:3.10
       imports:
-      - https://cnb.cool/qiuyurs/env/-/blob/main/illa-word.yml
-    # 流水线配置
+        - https://cnb.cool/qiuyurs/env/-/blob/main/illa-word.yml
       stages:
         - name: 获取issue内容
           env:
@@ -22,42 +18,39 @@ $:
             echo "处理Issue: $ISSUE_TITLE"
             echo "$ISSUE_BODY" > text.txt
             echo "Issue内容已写入text.txt"
-        
         - name: 安装依赖
           script: pip install -r requirements.txt
-        
         - name: 更新数据集
           script: python append_to_excel.py
-        
         - name: 处理数据集
           script: python process_dataset.py
-        
         - name: 提取词汇
           script: python extract_words.py
-        
         - name: 清空text.txt
           script: echo "" > text.txt
-        
         - name: 提交更新
           image: tencentcom/git-commit:latest
           settings:
-            userName: "CNB Bot"
-            userEmail: "bot@cnb.cool"
+            userName: CNB Bot
+            userEmail: bot@cnb.cool
             loginUserName: $CNB_TOKEN_USER_NAME
             loginPassword: $CNB_TOKEN
             addPatterns:
               - "*.json"
               - "*.xlsx"
               - "*.py"
-              - "text.txt"
+              - text.txt
             commitMessage: "chore: 自动更新词汇数据 - 基于Issue #$CNB_ISSUE_NUMBER"
-            branchName: "auto-update/issue-$CNB_ISSUE_NUMBER"
-        
+            branchName: auto-update/issue-$CNB_ISSUE_NUMBER
         - name: 关闭Issue
           type: git:issue-update
           settings:
             action: close
             title: "已完成: 词汇数据自动更新"
-            body: "✅ Issue #$CNB_ISSUE_NUMBER 的词汇提取和处理已完成\n- 数据已更新到词汇表\n- 相关文件已提交到仓库\n- 处理完成时间: $(date)"
+            body: |-
+              ✅ Issue #$CNB_ISSUE_NUMBER 的词汇提取和处理已完成
+              - 数据已更新到词汇表
+              - 相关文件已提交到仓库
+              - 处理完成时间: $(date)
             labels:
-              - "automated"
+              - automated
