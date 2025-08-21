@@ -1,0 +1,12 @@
+# 数据处理和表格操作
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+# OpenAI API交互
+openai>=1.0.0
+
+# 环境变量配置
+python-dotenv>=1.0.0
+
+# 类型提示
+typing-extensions>=4.5.0

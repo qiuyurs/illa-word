@@ -6,7 +6,7 @@ $:
         - name: 获取issue内容
           # 构建环境配置
           docker:
-            image: python:3.10
+            image: continuumio/miniconda3:latest
             services:
               - docker
           # 密钥配置导入
@@ -17,11 +17,15 @@ $:
             ISSUE_BODY: $CNB_ISSUE_BODY
             ISSUE_AUTHOR: $CNB_ISSUE_AUTHOR
           script: |
-            python -v
-            python3 -v
+            echo "python版本: $(python -v)"
+            echo "python3版本: $(python3 -v)"
+            echo "pip版本: $(pip -v)"
             echo "处理Issue: $ISSUE_TITLE"
             echo "$ISSUE_BODY" > text.txt
             echo "Issue内容已写入text.txt"
+        
+        - name: 安装依赖
+          script: pip install -r requirements.txt
         
         - name: 更新数据集
           script: python append_to_excel.py
