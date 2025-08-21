@@ -68,7 +68,7 @@ imports:
 $:
   issue.open:
     - stages:
-        - *issue-open、
+        - *issue-open
   issue.reopen:
     - stages:
         - *issue-open
