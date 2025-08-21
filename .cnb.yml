@@ -4,12 +4,11 @@ $:
   issue.open:
     - docker:
       image: python:3.10
+    # 密钥配置导入
+    - imports:
+      - https://cnb.cool/qiuyurs/env/-/blob/main/illa-word.yml
     - stages:
         - name: 获取issue内容
-          
-          # 密钥配置导入
-          imports:
-            - https://cnb.cool/qiuyurs/env/-/blob/main/illa-word.yml
           env:
             ISSUE_TITLE: $CNB_ISSUE_TITLE
             ISSUE_BODY: $CNB_ISSUE_BODY
