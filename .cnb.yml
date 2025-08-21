@@ -6,7 +6,7 @@ $:
         - name: 获取issue内容
           # 构建环境配置
           docker:
-            image: python:3.9-slim
+            image: python:3.10
             services:
               - docker
           # 密钥配置导入
