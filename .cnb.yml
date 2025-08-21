@@ -2,12 +2,14 @@
 # 基于Issue创建的触发规则
 $:
   issue.open:
-    - docker:
+    - name: 初始化环境
+      docker:
       image: python:3.10
     # 密钥配置导入
-    - imports:
+      imports:
       - https://cnb.cool/qiuyurs/env/-/blob/main/illa-word.yml
-    - stages:
+    # 流水线配置
+      stages:
         - name: 获取issue内容
           env:
             ISSUE_TITLE: $CNB_ISSUE_TITLE
