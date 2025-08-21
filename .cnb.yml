@@ -17,6 +17,9 @@ $:
             ISSUE_BODY: $CNB_ISSUE_BODY
             ISSUE_AUTHOR: $CNB_ISSUE_AUTHOR
           script: |
+            echo "python版本: $(python -v)"
+            echo "python3版本: $(python3 -v)"
+            echo "pip版本: $(pip -v)"
             echo "处理Issue: $ISSUE_TITLE"
             echo "$ISSUE_BODY" > text.txt
             echo "Issue内容已写入text.txt"
