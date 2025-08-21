@@ -40,10 +40,11 @@ $:
               - "*.py"
               - text.txt
             commitMessage: "chore: 自动更新词汇数据 - 基于Issue #$CNB_ISSUE_NUMBER"
-            pushCurrent: true
+            branchName: "main"
         - name: 关闭Issue
           type: git:issue-update
           options:
+            fromText: $CNB_ISSUE_IID
             state: close
             title: "已完成: 词汇数据自动更新"
             body: |-
