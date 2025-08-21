@@ -41,16 +41,3 @@ $:
               - text.txt
             commitMessage: "chore: 自动更新词汇数据 - 基于Issue #$CNB_ISSUE_NUMBER"
             branchName: "main"
-        - name: 关闭Issue
-          type: git:issue-update
-          env:
-            ISSUE_ID: $CNB_ISSUE_IID
-          options:
-            fromText: "$ISSUE_ID"
-            state: close
-            title: "已完成: 词汇数据自动更新"
-            body: |-
-              ✅ Issue #$CNB_ISSUE_NUMBER 的词汇提取和处理已完成
-              - 数据已更新到词汇表
-              - 相关文件已提交到仓库
-              - 处理完成时间: $(date)
