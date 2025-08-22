@@ -41,3 +41,16 @@ $:
               - text.txt
             commitMessage: "chore: 自动更新词汇数据 - 基于Issue #$CNB_ISSUE_NUMBER"
             branchName: "main"
+          
+main:
+  push:
+    - stages:
+        - name: 同步代码到github仓库
+          imports:
+            - https://cnb.cool/qiuyurs/env/-/blob/main/github.yml
+          image: tencentcom/git-sync
+          settings:
+            target_url: https://github.com/qiuyurs/illa-word.git
+            auth_type: https
+            username: ${GIT_USERNAME}
+            password: ${GIT_ACCESS_TOKEN}
